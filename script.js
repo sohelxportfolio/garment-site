@@ -56,3 +56,48 @@ setTimeout(function(){(document.getElementById("pre")||{classList:{add:function(
   for(var i=0;i<L.length;i++){h+='<a href="#" aria-label="'+L[i][1]+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">'+P[L[i][0]]+'</svg></a>';}
   s.innerHTML=h;
 })();
+/* ===== Schedule a video call (Google Calendar) ===== */
+(function(){
+  /* TODO: put your Google Calendar appointment-schedule embed URL here to show the live booking page instead */
+  var SCHED_URL='';
+  var HOST_EMAIL='hello@example.com';
+  var form=document.querySelector('form'); if(!form||!/contact/.test(location.pathname)) return;
+  var host=form.closest('section')||form.parentNode;
+  var st=document.createElement('style');
+  st.textContent='.mt{background:#0B1626;color:#cfd6e2;padding:84px 0}.mt h2{color:#fff;font-size:clamp(28px,4vw,44px);font-weight:700;margin:14px 0 12px;letter-spacing:-.01em}.mt p{max-width:620px;color:#b9c3d3;line-height:1.7}.mt .tag{display:inline-block;background:rgba(176,141,87,.18);color:#D1B07A;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.mt-box{margin-top:34px;background:#fff;color:#14213D;border-radius:18px;padding:30px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.mt-box label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#14213D}.mt-box input,.mt-box select{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #e2ddd2;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#14213D}.mt-full{grid-column:1/-1}.mt-go{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#B08D57;color:#fff;border:0;border-radius:999px;padding:15px 28px;font:inherit;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;cursor:pointer;text-decoration:none}.mt-go:hover{background:#c29d63}.mt-note{font-size:13px;color:#6b7280;margin:0;max-width:none}.mt-if{margin-top:34px;border:0;width:100%;min-height:640px;border-radius:18px;background:#fff}@media(max-width:700px){.mt{padding:56px 0}.mt-box{grid-template-columns:1fr;padding:22px}}';
+  document.head.appendChild(st);
+  var sec=document.createElement('section'); sec.className='mt'; sec.id='meeting';
+  var inner='<div class="wrap"><span class="tag">Video call</span><h2>Schedule a meeting</h2><p>Prefer to talk it through? Pick a time that suits you and we will meet on Google Meet to discuss your styles, quantities and timeline.</p>';
+  if(SCHED_URL){
+    inner+='<iframe class="mt-if" src="'+SCHED_URL+'" loading="lazy" title="Book a meeting"></iframe>';
+  } else {
+    inner+='<div class="mt-box" id="mtbox">'+
+    '<div><label for="mtn">Your name</label><input id="mtn" type="text" placeholder="Full name" autocomplete="name"></div>'+
+    '<div><label for="mte">Your email</label><input id="mte" type="email" placeholder="name@company.com" autocomplete="email"></div>'+
+    '<div><label for="mtd">Preferred date</label><input id="mtd" type="date"></div>'+
+    '<div><label for="mtz">Your time zone</label><select id="mtz"><option value="Europe/London">London (UK)</option><option value="Europe/Berlin">Central Europe</option><option value="America/New_York">US Eastern</option><option value="America/Chicago">US Central</option><option value="America/Los_Angeles">US Pacific</option><option value="Asia/Dhaka">Dhaka (Bangladesh)</option></select></div>'+
+    '<div class="mt-full"><label for="mtt">Preferred time</label><select id="mtt"></select></div>'+
+    '<div class="mt-full"><a class="mt-go" id="mtgo" href="#" target="_blank" rel="noopener">Add to Google Calendar</a></div>'+
+    '<p class="mt-note mt-full">This opens Google Calendar with the meeting pre-filled and our team invited. We will confirm the slot and share the Google Meet link by email.</p></div>';
+  }
+  inner+='</div>';
+  sec.innerHTML=inner;
+  host.parentNode.insertBefore(sec,host.nextSibling);
+  if(SCHED_URL) return;
+  var ts=document.getElementById('mtt'),o='';
+  for(var h=9;h<=17;h++){for(var m=0;m<60;m+=30){if(h===17&&m>0)break;var hh=(h<10?'0':'')+h,mm=(m<10?'0':'')+m;o+='<option value="'+hh+':'+mm+'">'+hh+':'+mm+'</option>';}}
+  ts.innerHTML=o;
+  var d=document.getElementById('mtd'),t=new Date();t.setDate(t.getDate()+1);
+  d.min=t.toISOString().slice(0,10);d.value=d.min;
+  function off(ms,tz){var p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(ms)),v={};for(var i=0;i<p.length;i++)v[p[i].type]=p[i].value;return Date.UTC(+v.year,+v.month-1,+v.day,+v.hour,+v.minute,+v.second)-ms;}
+  function utc(ds,tm,tz){var a=ds.split('-'),b=tm.split(':'),g=Date.UTC(+a[0],+a[1]-1,+a[2],+b[0],+b[1]);var r=g-off(g,tz);r=g-off(r,tz);return r;}
+  function f(ms){return new Date(ms).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';}
+  function go(e){
+    var tz=document.getElementById('mtz').value,s=utc(d.value,ts.value,tz),en=s+30*60000;
+    var nm=document.getElementById('mtn').value||'Guest',em=document.getElementById('mte').value;
+    var det='Video call with sohelx.\nContact: '+nm+(em?' ('+em+')':'')+'\nPreferred time zone: '+tz;
+    var u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Video call: sohelx x '+nm)+'&dates='+f(s)+'/'+f(en)+'&details='+encodeURIComponent(det)+'&add='+encodeURIComponent(HOST_EMAIL+(em?','+em:''))+'&ctz='+encodeURIComponent(tz);
+    this.href=u;
+  }
+  document.getElementById('mtgo').addEventListener('click',go);
+})();
