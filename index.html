@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sohelx | Premium Garment Manufacturer</title>
+<meta name="description" content="Premium garment manufacturer for international brands. Knit, woven and denim production with certified compliance, low lead times and consistent quality.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--navy:#14213D;--ink:#222;--muted:#6B6B6B;--gold:#B08D57;--dark:#0F1724;--line:#e2ddd2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1;color:var(--navy)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px;display:block}
+.btn{display:inline-block;background:var(--gold);color:#fff;padding:14px 30px;border-radius:2px;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;transition:.25s;border:1px solid var(--gold)}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+header{position:fixed;inset:0 0 auto 0;z-index:10;background:rgba(15,23,36,.82);backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:28px;color:#fff;letter-spacing:.02em}
+.logo b{color:var(--gold);font-weight:600}
+nav{display:flex;gap:30px;align-items:center}
+nav a{color:#e9e6df;font-size:14px;letter-spacing:.06em}
+nav a:hover{color:var(--gold)}
+.menu-toggle{display:none;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 12px;font-size:14px;cursor:pointer}
+.hero{min-height:100vh;display:flex;align-items:center;color:#fff;position:relative;background:
+linear-gradient(115deg,rgba(15,23,36,.96) 35%,rgba(20,33,61,.8)),
+repeating-linear-gradient(45deg,#1b2a4a 0 2px,#14213D 2px 8px);}
+.hero:after{content:"";position:absolute;right:0;top:0;bottom:0;width:42%;opacity:.18;background:repeating-linear-gradient(135deg,var(--gold) 0 1px,transparent 1px 14px)}
+.hero .wrap{position:relative;z-index:1;padding-top:110px;padding-bottom:70px}
+.hero h1{color:#fff;font-size:clamp(46px,7vw,92px);max-width:880px;font-weight:500}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{max-width:560px;margin:26px 0 38px;color:#cfd3dc;font-size:19px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+section{padding:100px 0}
+.stats{background:var(--navy);padding:54px 0}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stats strong{display:block;font-family:"Cormorant Garamond",serif;font-size:52px;color:var(--gold);font-weight:500;line-height:1}
+.stats span{color:#cfd3dc;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.head{max-width:640px;margin-bottom:54px}
+.head h2{font-size:clamp(36px,4.5vw,56px)}
+.head p{color:var(--muted);margin-top:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{background:#fff;border:1px solid var(--line);overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(20,33,61,.1)}
+.card .img{height:200px;background:linear-gradient(135deg,var(--navy),#22345c)}
+.card .img.a{background:repeating-linear-gradient(45deg,#1b2a4a 0 3px,#14213D 3px 9px)}
+.card .img.b{background:repeating-linear-gradient(0deg,#22345c 0 2px,#14213D 2px 7px),#14213D}
+.card .img.c{background:linear-gradient(90deg,#2c4372 0 50%,#223760 50% 100%);background-size:12px 100%}
+.card .body{padding:28px}
+.card h3{font-size:30px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:16px}
+.process{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;counter-reset:s}
+.step{border-top:2px solid var(--gold);padding-top:22px}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:"Cormorant Garamond",serif;font-size:42px;color:var(--gold)}
+.step h3{font-size:26px;margin:6px 0 8px}
+.step p{color:var(--muted);font-size:15.5px}
+.dark{background:var(--dark);color:#cfd3dc}
+.dark h2{color:#fff}
+.dark .head p{color:#aab0bd}
+.certs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cert{border:1px solid rgba(176,141,87,.4);padding:30px 18px;text-align:center;font-family:"Cormorant Garamond",serif;font-size:26px;color:#fff}
+.cert small{display:block;font-family:Inter,sans-serif;font-size:12px;color:#aab0bd;letter-spacing:.1em;margin-top:6px;text-transform:uppercase}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.split .art{aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#14213D 0 2px,#1b2a4a 2px 10px);border:1px solid var(--gold);outline:10px solid var(--bg);box-shadow:0 0 0 11px var(--line)}
+.split ul{list-style:none;margin:24px 0 32px}
+.split li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.split li:before{content:"✓";color:var(--gold);font-weight:700}
+.contact form{display:grid;gap:14px;max-width:640px}
+.contact input,.contact select,.contact textarea{width:100%;padding:15px 16px;border:1px solid var(--line);background:#fff;font:inherit;border-radius:2px}
+.contact textarea{min-height:130px}
+.contact .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact .info{margin-top:26px;color:var(--muted)}
+footer{background:var(--dark);color:#aab0bd;padding:56px 0 30px;font-size:15px}
+footer .cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer .logo{display:block;margin-bottom:10px}
+footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:24px;font-size:14px}
+footer .bottom a{color:var(--gold)}
+@media(max-width:900px){
+nav{position:absolute;top:72px;left:0;right:0;background:var(--dark);flex-direction:column;padding:22px;gap:18px;display:none}
+nav.open{display:flex}
+.menu-toggle{display:block}
+.stats .grid,.certs{grid-template-columns:repeat(2,1fr)}
+.cards,.steps,.split{grid-template-columns:1fr}
+.split .art{aspect-ratio:16/10}
+section{padding:70px 0}
+.contact .two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<a href="#top" class="logo">sohelx<b>.</b></a>
+<button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menu">Menu</button>
+<nav>
+<a href="#about">About</a>
+<a href="#products">Products</a>
+<a href="#process">Process</a>
+<a href="#compliance">Compliance</a>
+<a href="#contact" class="btn" style="padding:10px 22px">Request a Quote</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<div class="hero">
+<div class="wrap">
+<span class="label">Premium Garment Manufacturer</span>
+<h1>Precision tailoring for <em>global</em> brands.</h1>
+<p>Knit, woven and denim production with certified compliance, dependable lead times and quality your buyers can count on, order after order.</p>
+<div class="actions">
+<a href="#contact" class="btn">Request a Quote</a>
+<a href="#process" class="btn ghost">See How We Work</a>
+</div>
+</div>
+</div>
+
+<div class="stats">
+<div class="wrap grid">
+<div><strong>500K+</strong><span>Pieces / month</span></div>
+<div><strong>1,200</strong><span>Skilled team members</span></div>
+<div><strong>15+</strong><span>Years of experience</span></div>
+<div><strong>20+</strong><span>Export countries</span></div>
+</div>
+</div>
+
+<section id="about">
+<div class="wrap split">
+<div class="art" role="img" aria-label="Replace with your factory photo"></div>
+<div>
+<span class="label">About Us</span>
+<h2 style="font-size:clamp(36px,4.5vw,56px)">Craftsmanship that scales.</h2>
+<ul>
+<li>One dedicated merchandiser for every account</li>
+<li>In-house cutting, sewing, washing and finishing</li>
+<li>Multi-stage quality control before every shipment</li>
+<li>Clear communication and on-time delivery</li>
+</ul>
+<a href="#contact" class="btn">Work With Us</a>
+</div>
+</div>
+</section>
+
+<section id="products" style="background:#fff">
+<div class="wrap">
+<div class="head">
+<span class="label">What We Make</span>
+<h2>Product categories</h2>
+<p>From basics to fashion-forward collections, produced to your specification.</p>
+</div>
+<div class="cards">
+<div class="card"><div class="img a"></div><div class="body"><h3>Knitwear</h3><p>T-shirts, polos, hoodies and sweatshirts in premium cotton and blends.</p></div></div>
+<div class="card"><div class="img b"></div><div class="body"><h3>Woven</h3><p>Shirts, trousers, shorts and jackets with clean finishing and consistent fit.</p></div></div>
+<div class="card"><div class="img c"></div><div class="body"><h3>Denim</h3><p>Jeans and denim wear with in-house wash and finishing options.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="process" id="process">
+<div class="wrap">
+<div class="head">
+<span class="label">Our Process</span>
+<h2>From sample to shipment</h2>
+</div>
+<div class="steps">
+<div class="step"><h3>Design &amp; Sampling</h3><p>Tech pack review, pattern making and prototype samples.</p></div>
+<div class="step"><h3>Sourcing</h3><p>Fabric and trims sourced to your quality and sustainability needs.</p></div>
+<div class="step"><h3>Production</h3><p>Cutting, sewing and finishing with in-line quality checks.</p></div>
+<div class="step"><h3>Inspect &amp; Ship</h3><p>Final inspection, packing and on-time export documentation.</p></div>
+</div>
+</div>
+</section>
+
+<section class="dark" id="compliance">
+<div class="wrap">
+<div class="head">
+<span class="label">Compliance</span>
+<h2>Certified and audit-ready</h2>
+<p>Replace these with the certifications your factory actually holds.</p>
+</div>
+<div class="certs">
+<div class="cert">WRAP<small>Certification</small></div>
+<div class="cert">BSCI<small>Social compliance</small></div>
+<div class="cert">OEKO-TEX<small>Safe materials</small></div>
+<div class="cert">ISO 9001<small>Quality system</small></div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="wrap">
+<div class="head">
+<span class="label">Get in Touch</span>
+<h2>Request a quote</h2>
+<p>Tell us about your product and quantity. We reply within one business day.</p>
+</div>
+<form action="mailto:hello@example.com" method="post" enctype="text/plain">
+<div class="two">
+<input name="name" placeholder="Your name" required>
+<input name="email" type="email" placeholder="Email" required>
+</div>
+<div class="two">
+<input name="company" placeholder="Company">
+<select name="category"><option>Knitwear</option><option>Woven</option><option>Denim</option><option>Other</option></select>
+</div>
+<textarea name="message" placeholder="Quantity, style, target delivery date"></textarea>
+<button class="btn" type="submit" style="cursor:pointer;justify-self:start">Send Request</button>
+</form>
+<p class="info">Email: hello@example.com &nbsp;·&nbsp; WhatsApp: +880 0000 000000 &nbsp;·&nbsp; Dhaka, Bangladesh</p>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="cols">
+<div><a href="#top" class="logo">sohelx<b>.</b></a>Premium garment manufacturing for international brands.</div>
+<div>Products<br>Process<br>Compliance<br>Contact</div>
+</div>
+<div class="bottom">
+<span>© 2026 sohelx. All rights reserved.</span>
+<span>Powered by <a href="https://sohelx.com" target="_blank" rel="noopener">sohelx.com</a></span>
+</div>
+</div>
+</footer>
+
+</body>
+</html>
