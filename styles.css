@@ -284,3 +284,6 @@ footer.ft2 a:hover{color:#D1B07A}
 .to-top:hover{background:#14213D;color:#fff}
 @media(max-width:900px){.ft-grid{grid-template-columns:1fr 1fr;gap:34px;padding:48px 0 36px}.ft-cta-in{padding:40px 0}}
 @media(max-width:560px){.ft-grid{grid-template-columns:1fr}.ft-bar-in{flex-direction:column}.wa-fab{width:48px;height:48px;left:14px;bottom:14px}.to-top{right:14px;bottom:84px}}
+.ft-cta{display:none}
+.ft-grid{padding-top:72px}
+.ft-bar-in{padding-bottom:78px}
