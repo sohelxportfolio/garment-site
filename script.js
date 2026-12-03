@@ -101,3 +101,4 @@ setTimeout(function(){(document.getElementById("pre")||{classList:{add:function(
   }
   document.getElementById('mtgo').addEventListener('click',go);
 })();
+(function(){var s=document.createElement('style');s.textContent='.mt .mt-box p.mt-note{color:#5b6475}';document.head.appendChild(s);})();
