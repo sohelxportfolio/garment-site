@@ -27,7 +27,7 @@ setTimeout(function(){(document.getElementById("pre")||{classList:{add:function(
       '<div class="ft-col ft-brand"><a class="ft-logo" href="index.html">sohelx<span>.</span></a><p>Premium garment manufacturing for international brands. Knitwear, woven, denim and private label, produced with discipline and delivered on time.</p><div class="ft-soc"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Facebook">fb</a><a href="#" aria-label="YouTube">yt</a></div></div>'+
       '<div class="ft-col"><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></div>'+
       '<div class="ft-col"><h4>Capabilities</h4><a href="services.html">Private Label &amp; OEM</a><a href="services.html">Knitwear</a><a href="services.html">Denim</a><a href="services.html">Woven</a><a href="services.html#facts">Terms &amp; MOQ</a><a href="contact.html#faq">FAQ</a></div>'+
-      '<div class="ft-col"><h4>Contact</h4><p class="ft-line">Dhaka, Bangladesh</p><a href="mailto:hello@example.com">hello@example.com</a><a href="tel:+8800000000000">+880 0000 000000</a><p class="ft-line">Sun to Thu, 9:00 to 18:00 (GMT+6)</p><form class="ft-news" id="ftnews"><label for="ftmail">Get collection updates</label><div><input id="ftmail" type="email" placeholder="Your email" required><button type="submit">Join</button></div><small id="ftmsg"></small></form></div>'+
+      '<div class="ft-col"><h4>Contact</h4><p class="ft-line">Dhaka, Bangladesh</p><a href="mailto:hello@sohelx.com">hello@sohelx.com</a><a href="tel:+8800000000000">+880 0000 000000</a><p class="ft-line">Sun to Thu, 9:00 to 18:00 (GMT+6)</p><form class="ft-news" id="ftnews"><label for="ftmail">Get collection updates</label><div><input id="ftmail" type="email" placeholder="Your email" required><button type="submit">Join</button></div><small id="ftmsg"></small></form></div>'+
     '</div>'+
     '<div class="ft-bar"><div class="wrap ft-bar-in"><span>&copy; 2026 sohelx. All rights reserved.</span><span class="ft-mk">Europe &nbsp;·&nbsp; United Kingdom &nbsp;·&nbsp; USA &amp; Canada</span><span>Powered by <a href="https://sohelx.com" target="_blank" rel="noopener">sohelx.com</a></span></div></div>';
     var fm=document.getElementById('ftnews');
@@ -60,7 +60,7 @@ setTimeout(function(){(document.getElementById("pre")||{classList:{add:function(
 (function(){
   /* TODO: put your Google Calendar appointment-schedule embed URL here to show the live booking page instead */
   var SCHED_URL='';
-  var HOST_EMAIL='hello@example.com';
+  var HOST_EMAIL='hello@sohelx.com';
   var form=document.querySelector('form'); if(!form||!/contact/.test(location.pathname)) return;
   var host=form.closest('section')||form.parentNode;
   var st=document.createElement('style');
